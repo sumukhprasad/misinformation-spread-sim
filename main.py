@@ -33,7 +33,7 @@ def step(
 	G,
 	trust=0.6,
 	correction_strength=0.3,
-	self_correction_strength=0.05
+	self_correction_strength=0.01
 ):
 	updates = {}
 
@@ -72,13 +72,30 @@ def step(
 	for node, new_state in updates.items():
 		G.nodes[node]["belief"] = new_state
 
+def seed_corrections(G, frac=0.1):
+	candidates = [
+		n for n in G.nodes
+		if G.nodes[n]["belief"] == MISINFO
+	]
 
-def run_simulation(G, steps=20, **params):
+	seeds = random.sample(
+		candidates,
+		int(len(candidates) * frac)
+	)
+
+	for s in seeds:
+		G.nodes[s]["belief"] = CORRECTED
+	   
+	 
+def run_simulation(G, steps=20, correction_seed_interval=4, **params):
 	history = []
 
-	for s in range(steps):
-		print(f"Running step {s}...")
+	for t in range(steps):
+		print(f"Running step {t}...")
 		step(G, **params)
+		
+		if not t%correction_seed_interval:
+			seed_corrections(G, **params)
 
 		counts = {
 			"unaware": 0,
