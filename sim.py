@@ -1,5 +1,5 @@
 from model import step, seed_corrections, UNAWARE, MISINFO, CORRECTED
-
+import copy
 	 
 def run_simulation(
 	G,
@@ -37,3 +37,30 @@ def run_simulation(
 		history.append(counts)
 
 	return history
+
+def run_simulation_states(
+	G,
+	steps,
+	correction_seed_interval,
+	trust,
+	correction_strength,
+	self_correction_strength,
+	correction_seed_frac
+):
+	states = []
+
+	for t in range(steps):
+		step(
+			G,
+			trust,
+			correction_strength,
+			self_correction_strength
+		)
+
+		if t % correction_seed_interval == 0:
+			seed_corrections(G, correction_seed_frac)
+
+		# snapshot graph
+		states.append(copy.deepcopy(G))
+
+	return states
