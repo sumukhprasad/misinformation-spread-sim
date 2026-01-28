@@ -15,10 +15,10 @@ canvas = None
 
 def belief_to_color(b):
 	if b == UNAWARE:
-		return "gray"
+		return "lightgray"
 	if b == MISINFO:
 		return "red"
-	return "green"
+	return "yellowgreen"
 
 
 def draw_graph(G):
@@ -41,15 +41,12 @@ def draw_graph(G):
 		node_color=colors,
 		ax=ax,
 		node_size=20,
-		with_labels=False
+		width=0.25
 	)
 
 	return fig
 
 def run_clicked():
-	pos = None
-	loading = show_loading()
-	
 	try:
 		assert n_nodes_entry.get() != ""
 		assert steps_entry.get() != ""
@@ -57,6 +54,9 @@ def run_clicked():
 		steps = int(steps_entry.get())
 	except:
 		return
+		
+	pos = None
+	loading = show_loading()
 
 	def worker():
 		global states, current_step, G
@@ -134,7 +134,7 @@ def open_playback_window():
 	
 def show_loading():
 	win = tk.Toplevel(root)
-	win.title("Processing simulation, please wait...")
+	win.title("Processing...")
 	label = tk.Label(win, text="Processing simulation, please wait...")
 	label.pack(padx=20, pady=20)
 	win.update()
