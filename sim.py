@@ -1,15 +1,23 @@
 from model import step, seed_corrections, UNAWARE, MISINFO, CORRECTED
 
 	 
-def run_simulation(G, steps=20, correction_seed_interval=4, **params):
+def run_simulation(
+	G,
+	steps,
+	correction_seed_interval,
+	trust,
+	correction_strength,
+	self_correction_strength,
+	correction_seed_frac
+):
 	history = []
 
 	for t in range(steps):
 		print(f"Running step {t}...")
-		step(G, **params)
+		step(G, trust, correction_strength, self_correction_strength)
 		
 		if not t%correction_seed_interval:
-			seed_corrections(G, **params)
+			seed_corrections(G, correction_seed_frac)
 
 		counts = {
 			"unaware": 0,
